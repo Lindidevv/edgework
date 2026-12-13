@@ -17,7 +17,7 @@ Edgework is a local trading school for Windows. Start with a historical chart, m
 Use **Node.js 24** and a current Chromium browser. The Windows launcher prefers Brave and falls back to the default browser. The app, videos, fonts and course index are included.
 
 ```powershell
-git clone https://github.com/Lind-hack/edgework.git
+git clone https://github.com/Lindidevv/edgework.git
 Set-Location edgework
 & ".\Start Edgework.cmd"
 ```
