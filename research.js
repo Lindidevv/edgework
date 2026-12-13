@@ -21,6 +21,12 @@
     if(!Object.hasOwn(titles,id))return
     root.innerHTML='<div class="tabs">'+studioPages.map(k=>'<a '+(id===k?'aria-current="page"':'')+' href="#'+k+'">'+titles[k]+'</a>').join('')+'</div><h2>'+titles[id]+'</h2><div id="workspace"></div>'
     ;({library,tutor,analytics,python,builder})[id]()
+    if(hosted&&['python','tutor'].includes(id)){
+      const action=q(id==='python'?'#execute':'#send')
+      action.disabled=true
+      action.textContent='Desktop only'
+      action.insertAdjacentHTML('afterend','<p>For Python and Codex, <a href="https://github.com/Lindidevv/edgework#get-started" target="_blank" rel="noopener">set up Edgework on your computer ↗</a>. Online progress stays in this browser.</p>')
+    }
   }
   function layout(a,b,wide=false){
     q('#workspace').innerHTML='<div class="grid '+(wide?'wide':'')+'"><div>'+a+'</div><div>'+b+'</div></div>'

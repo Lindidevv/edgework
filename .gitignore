@@ -12,6 +12,8 @@ preview/
 *.jsonl
 *.local.*
 /tmp/
+/dist/
+/.vercel/
 /test-results/
 flight.js
 three.min.js

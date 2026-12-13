@@ -1,10 +1,18 @@
 const storeKeys=['edgework.trades.v1','edgework.manual-backtest.v1','edgework.sessions']
-const auth=location.hash.match(/^#connect=([a-f0-9]{64})$/)
+const hosted=location.protocol!=='file:'
+const auth=!hosted&&location.hash.match(/^#connect=([a-f0-9]{64})$/)
 if(auth){
   localStorage.setItem('edgework.connector',auth[1])
   history.replaceState(null,'','#home')
 }
 async function bridge(route,body){
+  if(hosted){
+    if(!route.startsWith('candles?'))throw Error('This feature requires Start Edgework.cmd on your computer.')
+    const response=await fetch('/api/'+route,{signal:AbortSignal.timeout(20000)})
+    const value=await response.json()
+    if(!response.ok)throw Error(value.error||'Market unavailable')
+    return value
+  }
   const token=localStorage.getItem('edgework.connector')
   if(!token)throw Error('Open Start Edgework.cmd for market data and Obsidian sync.')
   const response=await fetch('http://127.0.0.1:47832/'+route,{
@@ -18,11 +26,13 @@ async function bridge(route,body){
 const pending=new Set(JSON.parse(localStorage.getItem('edgework.pending')||'[]'))
 let sending=false
 function queueNote(kind){
+  if(hosted)return
   pending.add(kind)
   localStorage.setItem('edgework.pending',JSON.stringify([...pending]))
   flush()
 }
 async function flush(){
+  if(hosted){$('#sync').textContent='Saved in this browser · Obsidian sync is available on desktop.';return}
   if(sending)return
   sending=true
   const label=$('#sync')
