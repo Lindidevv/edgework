@@ -1,0 +1,9 @@
+# Keep the archive byte-for-byte identical even on Windows.
+vendor/awesome-claude-trading/** -text
+# Generated outputs use LF on every platform.
+library-data.js text eol=lf
+rit-course.js text eol=lf
+rit-license.txt text eol=lf
+vendor/*.js text eol=lf
+vendor/*.txt text eol=lf
+vendor/*.LICENSE text eol=lf
