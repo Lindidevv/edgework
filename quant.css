@@ -1,0 +1,29 @@
+#tracks,.quant-head{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+#tracks{padding:10px var(--gutter);background:#11151c;color:#fafaf0}
+#tracks a{padding:10px 0;text-decoration:none;font-weight:650;border-bottom:2px solid transparent}
+body[data-page=quant] #tracks a:first-child,body[data-page=course] #tracks a:last-child,#tracks a:hover{color:var(--acid);border-bottom-color:currentColor}
+#quant{padding:42px var(--gutter);line-height:1.55}
+.quant-head{justify-content:space-between;margin-bottom:14px}
+.quant-head h2{font:800 clamp(40px,5vw,80px)/1 Barlow;text-transform:uppercase;letter-spacing:-.02em}
+#quant progress{width:100%;accent-color:var(--blue);height:12px}
+.quant-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:6vw;margin:32px 0}
+#quant h3{font-size:clamp(25px,2.5vw,42px);letter-spacing:-.035em;line-height:1.1}
+#quant h4{margin:24px 0 8px;font-size:19px}
+#quant p{margin:14px 0;max-width:65ch}
+#quant a,#preflight a{color:#0f35b5;font-weight:650}
+#quant label{display:block;font-weight:650}
+#quant :is(select,input,textarea),#preflight select{color:var(--ink);background:white;font:400 16px DM;width:100%;padding:12px;border-radius:6px;border:1px solid #8891a5;display:block;margin-top:8px}
+#quant details,#preflight,#preflight details{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+#quant summary,#preflight summary{font-weight:700}
+#quant code{overflow-wrap:anywhere}
+#sendRules{margin-top:12px}
+#preflight{margin-bottom:24px}
+#preflight label{margin-top:14px}
+#terms{max-height:300px;overflow:auto}
+.quant-note{margin-top:26px}
+.quick{background:var(--blue);color:white;border-radius:8px;padding:clamp(18px,3vw,44px)}
+.quick .quantAnswer{padding:12px 16px;display:block;margin-top:10px;border:1px solid #ffffff88;color:white;width:100%;text-align:left;border-radius:5px}
+.quick .quantAnswer:hover:enabled,.quick .right,.quick .primary:enabled{background:var(--acid);color:var(--ink)}
+.quick .primary:disabled{opacity:1;background:#1236b1}
+@media(max-width:800px){.quant-grid{grid-template-columns:100%;gap:24px}#tracks{font-size:14px;gap:18px}#quant{padding-block:22px}}
+

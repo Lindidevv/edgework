@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edgework — Trading course</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="practice.css">
+<script defer src="later.js"></script>
+<script defer src="practice.js"></script>
+<script defer src="course.js"></script>
+<script defer src="studio.js"></script>
+<script defer src="backtest.js"></script>
+<script defer src="journal.js"></script>
+<link rel="stylesheet" href="pages.css">
+<script defer src="pages.js"></script>
+<script defer src="market.js"></script>
+<script defer src="setup.js"></script>
+<script defer src="chart-data.js"></script>
+<script defer src="deck.js"></script>
+<script defer src="drill.js"></script>
+<link rel="stylesheet" href="broadcast.css">
+<script defer src="episodes.js"></script>
+<script defer src="commentary.js"></script>
+<script defer src="broadcast.js"></script>
+<link rel="stylesheet" href="daily.css">
+<script defer src="rit-course.js"></script>
+<script defer src="quant.js"></script>
+<link rel="stylesheet" href="quant.css">
+</head>
+<body>
+<a class="skip" href="#home" onclick="document.querySelector('main').focus()">Skip to practice</a>
+<header>
+<button class="brand" data-action="home"><i></i>Edgework</button>
+<nav><a href="#home">Today</a><a href="#course">Course</a><a href="#films">Videos</a><a href="#lab">Practice</a><a href="#journal">Journal</a><a href="#progress">Progress</a></nav>
+<a href="#progress" class="streak"><svg width="23" height="26" viewBox="0 0 24 26" fill="#ff5b22" aria-hidden="true"><path d="M13 0C14 7 6 8 8 14C5 13 4 10 4 10C-2 19 6 26 12 25S27 17 17 7L16 11C16 6 16 4 13 0"/><path d="M13 14Q5 22 12 24Q18 23 13 14" fill="#ffdb75"/></svg><b id="runDays"></b></a>
+</header>
+<main tabindex="-1">
+<section class="welcome"><div><strong id="greeting"></strong><span id="lastVisit"></span></div><button id="preferences">My routine</button></section>
+<section class="dailySteps" aria-label="Today's practice" id="lessonRun"></section>
+<section class="opener">
+ <div class="call"><h1>Sweep or<br><em>breakout?</em></h1><div id="decisionDesk" aria-live="polite"></div></div>
+ <div class="screen">
+  <div class="screen-top"><strong id="marketName"></strong><button id="reRun"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10a9 9 0 1 1 1 7M4 3v7h7"/></svg>Replay</button></div>
+  <div id="quoteLine"></div><svg id="onAir" role="img" tabindex="0"></svg>
+  <div class="screen-bottom"><span id="provider"></span><button id="nextCall" hidden>Extra chart →</button></div>
+ </div>
+</section>
+<section class="program"><div id="coach"></div><div class="line"><h2>Related videos</h2><a href="#films">All 30 videos →</a></div><div id="shelf"></div></section>
+<section id="tracks"><a href="#quant">Quant · 30 days</a><a href="#course">Chart trading · 30 days</a></section>
+<section id="quant"></section>
+<section class="hero" id="syllabus">
+<div class="copy">
+<button data-action="map" id="count"></button><button data-action="map" id="browseDays">All lessons ↓</button>
+<div class="switch"><button data-action="prev" aria-label="Previous day">‹</button><strong id="day">Day 01</strong><button data-action="next" aria-label="Next day">›</button><span id="unit">Trading mathematics</span></div>
+<h2 id="topic">Probability</h2>
+<p id="intro">How often does price hit your target before your stop? Test a liquidity sweep and fair value gap setup.</p>
+<div class="actions"><button class="primary" data-action="learn">Start lesson</button><button data-action="video" class="watch"><span>▶</span>Watch video</button></div>
+</div>
+<div id="chapters"></div>
+</section>
+<section class="agenda">
+<div class="line"><h2>Lesson checklist</h2><span id="status"></span></div>
+<div id="tasks"></div>
+<a class="drill-link" href="#drill"><strong>Chart challenge</strong><span id="drill-status">Mark a setup and get your trade plan graded ↗</span></a>
+<div class="study"><button data-action="practice"></button><button data-action="review"></button></div>
+<div class="shortcuts"><button data-action="journal">Homework archive ↗</button><a href="#replay">Practice on real candles →</a></div>
+</section>
+<section class="page" id="lab"></section>
+<section class="page" id="films"></section>
+<section class="page" id="progress"></section>
+<section class="page" id="replay"></section>
+<section class="page" id="drill"></section>
+<section class="tool" id="backtest">
+ <div class="lead"><h2>Backtesting</h2><p>Replay old charts one candle at a time. Write down a rule before looking ahead, then log every qualifying trade. Compare gains, losses and the biggest drop from a previous high.</p><button data-action="day8">Day 9 — Test a TJR setup ↗</button></div>
+ <div class="tool-body"></div>
+</section>
+<section class="tool" id="expectancy">
+ <div class="lead"><h2>Expected value</h2><p>What does an average trade earn after costs? Use your resolved wins and losses. One R equals the amount you planned to risk at entry.</p><button data-action="day1">Day 2 — Expected value ↗</button></div>
+ <div class="tool-body">
+  <form class="math" id="ev">
+   <label>Win rate (%)<input name="rate" type="number" min="0" max="100" value="40"></label>
+   <label>Average win (R)<input name="win" type="number" min="0" value="2"></label>
+   <label>Average loss (R)<input name="loss" type="number" min="0" value="1"></label>
+   <label>Cost per trade (R)<input name="cost" type="number" min="0" value="0.05"></label>
+   <div class="result" aria-live="polite"><small>Net average per trade</small><output></output><p></p><div class="balance"><i></i></div><span></span></div>
+  </form>
+  <p class="fine">Use gross win and loss sizes as positive numbers. This two-outcome model excludes scratch trades. A positive estimate can still include long losing streaks.</p>
+ </div>
+</section>
+<section class="tool" id="risk">
+ <div class="lead"><h2>Risk &amp; position size</h2><p>Set a loss limit for the day. Subtract losses and open risk, then size a simulated stock trade from your entry and stop distance.</p><button data-action="day4">Day 5 — Position sizing ↗</button></div>
+ <div class="tool-body">
+  <form class="math" id="size">
+   <label>Account ($)<input name="account" type="number" min="0.01" value="10000"></label>
+   <label>Risk per trade (%)<input name="risk" type="number" min="0" max="100" value="0.5"></label>
+   <label>Daily loss limit ($)<input name="limit" type="number" min="0" value="150"></label>
+   <label>Losses + open risk ($)<input name="used" type="number" min="0" value="35"></label>
+   <label>Entry ($)<input name="entry" type="number" min="0.01" value="101"></label>
+   <label>Stop ($)<input name="stop" type="number" min="0.01" value="99"></label>
+   <label>Target ($)<input name="target" type="number" min="0.01" value="105"></label>
+   <label>Round-trip cost per share ($)<input name="cost" type="number" min="0" value="0"></label>
+   <div class="result" aria-live="polite"><small>Planned position</small><output></output><p></p><span></span></div>
+  </form>
+  <p class="fine">Examples use USD and whole shares with a position value capped at account equity. Gaps and slippage can increase losses. Short sales may require additional margin.</p>
+  <button class="transfer" id="log-plan" disabled>Use this plan in journal →</button>
+ </div>
+</section>
+<section class="tool" id="journal">
+ <div class="lead"><h2>Trading journal</h2><p>Record each practice trade while the decision is fresh. Compare the result with your initial risk and note whether you followed your rules.</p><button data-action="journal">View homework archive ↗</button></div>
+ <div class="tool-body"></div>
+</section>
+</main>
+<footer><span id="sync" role="status"></span><button data-action="resources">Resources &amp; sources ↗</button></footer>
+<dialog aria-labelledby="heading"><div class="bar"><span id="label"></span><button data-action="close" aria-label="Close">×</button></div><article></article></dialog>
+<noscript>Enable JavaScript for interactive lessons, saved homework and quizzes.</noscript>
+</body></html>

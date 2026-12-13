@@ -1,0 +1,60 @@
+main [hidden],#coach[hidden],#nextCall[hidden]{display:none!important}
+.welcome{display:flex;align-items:center;justify-content:space-between;padding:18px var(--gutter);gap:16px}
+.welcome>div{display:flex;gap:16px;align-items:baseline;min-width:0}
+#greeting{font-weight:800;font-size:21px;letter-spacing:-.035em;overflow-wrap:anywhere}
+#lastVisit{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+#preferences,#noteToday,#browseDays{font-weight:700;text-decoration:underline;text-underline-offset:4px;flex-shrink:0}
+#preferences{font-size:14px;color:var(--blue);min-height:36px}
+#lessonRun{display:grid;grid-template-columns:repeat(3,1fr);background:#e6e6df;margin:0;gap:1px}
+#lessonRun button{background:#ecece5;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 5px;font-size:15px;font-weight:700;color:#464f5b}
+#lessonRun button[aria-current]{background:var(--ink);color:white}
+#lessonRun button:enabled:hover{background:var(--blue);color:white}
+#lessonRun button b{width:25px;height:25px;display:grid;place-items:center;border:1px solid;border-radius:50%;font-size:13px}
+#lessonRun button[aria-current] b,#lessonRun .checked b{background:var(--acid);border-color:var(--acid);color:var(--ink)}
+#lessonRun .checked{color:#125634;background:#e2f1d4}
+.choices-air button[data-pick]{flex-direction:column;gap:3px;min-width:135px;padding:12px 20px}
+.choices-air button small{font-size:14px;font-weight:500;letter-spacing:0}
+.call{padding-block:2.8vw}
+#routine input,#routine select,#carry{display:block;width:100%;padding:14px;border:1px solid #9398a2;border-radius:6px;margin-top:8px;background:white;color:var(--ink);font:inherit}
+#browseDays{margin-left:24px;color:var(--acid)}
+#browseDays:hover{color:white}
+#lab h3{font-size:20px;margin-top:32px}
+#lab .routes{margin-top:12px}
+#lab .routes:last-child{counter-reset:tool 2}
+#drillStep{display:block;color:var(--acid);margin-top:18px;font-size:16px}
+#report details{padding-top:14px}
+#report summary{font-size:16px;margin-bottom:20px}
+#report .feedback-grid:empty{display:none}
+#report .miss{font-size:18px}
+#coach{flex-wrap:wrap;gap:14px 24px}
+#coach>div{flex-shrink:1}
+#coach>span{max-width:55ch}
+#noteToday{padding:10px 0}
+#journalEditor{margin:20px 0 12px;padding:16px;border:1px solid var(--line);border-radius:8px}
+#journalEditor summary{font-weight:700;color:var(--blue)}
+#journalEditor form{margin-top:20px}
+#journal .ledger-history a{color:var(--blue)}
+.agenda .line{gap:12px}
+.agenda #tasks button{backdrop-filter:none;rotate:none}
+.agenda,.agenda #tasks{perspective:none;transform-style:flat}
+@media(max-width:1040px){
+ .welcome>div{display:grid;gap:4px}
+ .choices-air button[data-pick]{min-width:0;flex:1;padding:12px 8px}
+ #coach>span{max-width:none}
+}
+@media(max-width:760px){
+ .welcome{align-items:flex-start;gap:8px;padding:12px var(--gutter);position:relative;display:block}
+ #greeting{font-size:18px;padding-right:125px}
+ #lastVisit{font-size:14px}
+ #preferences{position:absolute;right:var(--gutter);top:7px;font-size:12px;white-space:nowrap}
+ #lessonRun button{font-size:12px;gap:5px;flex-direction:column;padding:8px 2px}
+ #lessonRun button b{height:20px;width:20px;font-size:11px}
+ .call h1{padding-block:14px}
+ #onAir{height:clamp(168px,24svh,265px)}
+ #decisionDesk{padding-block:14px}
+ #browseDays{margin-left:12px}
+ #coach>div b{max-width:none}
+ #coach>div{width:100%}
+ #coach>span{order:0}
+ #coachGo{margin-left:0}
+}

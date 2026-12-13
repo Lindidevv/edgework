@@ -1,0 +1,56 @@
+// Run with node trading-course/check-broadcast.cjs on the Windows desktop.
+// All writes use an isolated browser profile. No connector token is passed.
+const {chromium}=require('playwright-core')
+const path=require('node:path')
+const {pathToFileURL}=require('node:url')
+async function check(){
+ const browser=await chromium.launch({executablePath:path.join(process.env.ProgramFiles,'BraveSoftware','Brave-Browser','Application','brave.exe')})
+ try{
+ const p=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'})
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ const click=q=>p.click(q), read=q=>p.innerText(q), run=fn=>p.evaluate(fn)
+ await p.goto(pathToFileURL(path.join(__dirname,'index.html')).href)
+ const assert=require('node:assert/strict')
+const correct=await run(()=>Number(decisionDeck[0].breakout))
+await click('#preferences');await p.fill('#nickname','Alex');await p.selectOption('#targetDays','3')
+await click('#routine button');assert.match(await read('#greeting'),/Alex/)
+await click('[data-pick="'+(1-correct)+'"]')
+await click('#watchCall')
+await p.waitForFunction(()=>document.querySelector('video').currentTime>0)
+await run(()=>{const v=document.querySelector('video');v.currentTime=v.duration-.25})
+await p.waitForFunction(()=>document.getElementById('seen').textContent==='Watched')
+await click('#follow');await click('#goDrill')
+const attempt=async fail=>p.evaluate(fail=>{
+const g=id=>document.getElementById(id)
+const c=chartSetups(chartData[+g('case').value].rows,300)[0]
+g(c.dir===1?'bull':'bear').click()
+const svg=g('canvasDrill')
+const {left,top,width}=svg.getBoundingClientRect()
+for(const [n,j] of [c.pivot,c.sweep,15,17,c.block].entries())svg.onclick({clientX:left+(j+.5)*(width-66)/18,clientY:top+((n===2&&c.dir===1||n===3&&c.dir===-1)?5:svg.clientHeight-38)})
+const en=+((c.a+c.z)/2).toFixed(2),stop=+(c.wick-c.dir*(fail?0:.05)).toFixed(2)
+;[en,stop,en+2*(en-stop)].forEach((x,i)=>{g('p'+i).value=x.toFixed(2);g('p'+i).oninput()})
+g('grade').click();return g('report').querySelector('h3').textContent
+},fail)
+assert.match(await attempt(true),/^90/)
+await click('nav a[href="#home"]')
+console.log(await read('#coach'),await read('#lessonRun'))
+assert.match(await read('#coach'),/stop loss/)
+await p.reload();await click('#coachGo');await click('#retryDrill')
+assert.match(await attempt(false),/^100/)
+await click('#report .hot');await p.fill('#carry','Check the closing price first.');await click('#noteForm .primary')
+assert.match(await read('#lastVisit'),/saved/)
+await click('nav a[href="#progress"]');assert.match(await read('.recap'),/Improved scores on 1 of 1 graded chart/)
+await click('#recentCalls summary');await click('[data-revisit="0"]');await click('[data-pick="'+correct+'"]')
+await click('nav a[href="#films"]');await p.fill('#searchFilm','stop hindsight');await p.fill('#searchFilm','drawdown');await click('#library button')
+await p.waitForFunction(()=>document.querySelector('video').currentTime>0)
+await click('#follow');console.log(await read('#heading'));await click('dialog [data-action="close"]')
+await p.evaluate(()=>{const k='edgework.broadcast.v1',s=JSON.parse(localStorage.getItem(k));s.date='2025-01-01';localStorage.setItem(k,JSON.stringify(s))})
+await p.reload();await click('nav a[href="#home"]');assert.equal(await p.locator('[data-pick]').count(),2)
+console.log('next day',await read('#marketName'))
+await click('nav a[href="#lab"]');await click('.routes a[href="#replay"]');console.log(await read('#network'))
+await click('nav a[href="#journal"]');await click('#journalEditor summary');assert(await p.locator('#journal form').isVisible())
+ assert.deepEqual(errors,[])
+ }finally{await browser.close()}
+}
+check().catch(e=>{console.error(e);process.exitCode=1})
