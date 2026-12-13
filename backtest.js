@@ -125,6 +125,13 @@
     render()
   }
 
+  window.saveSimulation=set=>{
+    const next={sets:[...state.sets,set],selected:state.sets.length}
+    localStorage.setItem(key,JSON.stringify(next))
+    state=next
+    window.queueNote?.(1)
+    render()
+  }
   function render() {
     const active = current()
     picker.replaceChildren(...state.sets.map((set, index) => new Option(set.name, index)))
