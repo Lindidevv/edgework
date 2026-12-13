@@ -41,7 +41,8 @@
   const practice={1:'journal',2:'expectancy',3:'expectancy',7:'expectancy',12:'backtest',15:'lab',22:'backtest',23:'backtest',24:'backtest',25:'risk',26:'journal',28:'backtest',29:'backtest',30:'journal'}
   const stage=[0,1,1,1,1,1,1,1,1,1,1,2,2,2,3,3,3,3,3,3,3,4,4,4,5,5,6,6,6,7]
   const total=()=>Object.values(state.days).filter(r=>r.done).length
-  const link=(title,url)=>'<a rel="noopener noreferrer" target="_blank" href="'+text(url)+'">'+text(title)+' ↗</a>'
+  window.quantLesson=move
+  const link=(title,url)=>url.startsWith(base)?'<button data-source="'+text(url.slice(base.length))+'">'+text(title)+' →</button>':'<a rel="noopener noreferrer" target="_blank" href="'+text(url)+'">'+text(title)+' ↗</a>'
   const source=link('RitOnchain · Original plan',base+'learning-map/30-day-plan.md')
   const creditLine='<small>Adapted from '+source+' · '+link('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/')+'. Edgework adds examples, checks and local notes.</small>'
   function render(){
@@ -64,7 +65,7 @@
         <div class="strip">${d.links.map(({label,url})=>link(label,url)).join('')}${target?'<a href="#'+target[0]+'">Open '+target[1]+' →</a>':''}</div>
         <label class="quant-note">Your work · saved on this device<textarea id="quantNote" rows="3" placeholder="Record your result, reasoning or an open question."></textarea></label>
         ${d.num===28?'<button id="sendRules" class="primary">Use in strategy tests</button>':''}
-        ${[8,16,17,19,21,23,27].includes(d.num)?'<details><summary>Where to run the exercise</summary><p>Open the installed course folder in your terminal or editor. Python scripts and Claude Code commands run separately from Edgework.</p><code>%USERPROFILE%\\.codex\\skills\\awesome-claude-trading\\course</code><p>'+link('Setup and synthetic tests',base+'code/README.md')+'</p></details>':''}
+        ${[8,16,17,19,21,23,27].includes(d.num)?'<details><summary>Where to run the exercise</summary><p><a href="#python">Run the original Python strategies →</a> or <a href="#library">read the complete library →</a>. Claude Code commands are reference material.</p><p>'+link('Setup and synthetic tests',base+'code/README.md')+'</p></details>':''}
         <details><summary>Stage checkpoint</summary><p>${text(checks[stage[state.day]])}</p></details>
       </div>
       <div>

@@ -4,7 +4,7 @@ const {chromium}=require('playwright-core')
 const path=require('node:path')
 const {pathToFileURL}=require('node:url')
 async function check(){
- const browser=await chromium.launch({executablePath:path.join(process.env.ProgramFiles,'BraveSoftware','Brave-Browser','Application','brave.exe')})
+ const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH||path.join(process.env.ProgramFiles,'BraveSoftware','Brave-Browser','Application','brave.exe')})
  try{
  const p=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'})
  const errors=[]

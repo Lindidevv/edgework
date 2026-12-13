@@ -2,7 +2,7 @@ const http=require('node:http')
 const fs=require('node:fs/promises')
 const path=require('node:path')
 const crypto=require('node:crypto')
-const port=47832
+const port=process.argv.includes("--test")?47833:47832
 const token=crypto.randomBytes(32).toString('hex')
 const testing=process.argv.includes('--test')
 function activeVault(){

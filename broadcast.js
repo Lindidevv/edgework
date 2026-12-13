@@ -235,6 +235,8 @@
     const last=localStorage.getItem('edgework.lastChart')
     const draft=drillsLog()[last]
     if(draft?.dir&&!draft.graded)return {i:8,title:'Resume '+chartData[last].symbol,why:'Your chart marks and plan are saved. Pick up where you left off.',run:()=>{window.challengeIndex=+last;goPage('drill')}}
+    const priority=window.adaptCourse?.()
+    if(priority)return priority
     const recent=Object.entries(drillsLog()).filter(([,v])=>v.attempts?.at(-1).misses.length).sort((a,b)=>b[1].attempts.at(-1).when-a[1].attempts.at(-1).when)[0]
     const map={'Liquidity sweep':15,'Fair value gap':8,'Order block':14,'Direction':16,'Entry':21,'Stop loss':4,'Take profit':2}
     if(recent){

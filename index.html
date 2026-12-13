@@ -28,12 +28,18 @@
 <script defer src="rit-course.js"></script>
 <script defer src="quant.js"></script>
 <link rel="stylesheet" href="quant.css">
+<link rel="stylesheet" href="research.css">
+<script defer src="vendor/marked.js"></script>
+<script defer src="vendor/purify.js"></script>
+<script defer src="library-data.js"></script>
+<script defer src="engine.js"></script>
+<script defer src="research.js"></script>
 </head>
 <body>
 <a class="skip" href="#home" onclick="document.querySelector('main').focus()">Skip to practice</a>
 <header>
 <button class="brand" data-action="home"><i></i>Edgework</button>
-<nav><a href="#home">Today</a><a href="#course">Course</a><a href="#films">Videos</a><a href="#lab">Practice</a><a href="#journal">Journal</a><a href="#progress">Progress</a></nav>
+<nav><a href="#home">Today</a><a href="#course">Course</a><a href="#films">Videos</a><a href="#lab">Practice</a><a href="#journal">Journal</a><a href="#tutor">Studio</a><a href="#progress">Progress</a></nav>
 <a href="#progress" class="streak"><svg width="23" height="26" viewBox="0 0 24 26" fill="#ff5b22" aria-hidden="true"><path d="M13 0C14 7 6 8 8 14C5 13 4 10 4 10C-2 19 6 26 12 25S27 17 17 7L16 11C16 6 16 4 13 0"/><path d="M13 14Q5 22 12 24Q18 23 13 14" fill="#ffdb75"/></svg><b id="runDays"></b></a>
 </header>
 <main tabindex="-1">
@@ -49,6 +55,7 @@
 </section>
 <section class="program"><div id="coach"></div><div class="line"><h2>Related videos</h2><a href="#films">All 30 videos →</a></div><div id="shelf"></div></section>
 <section id="tracks"><a href="#quant">Quant · 30 days</a><a href="#course">Chart trading · 30 days</a></section>
+<section id="research" hidden></section>
 <section id="quant"></section>
 <section class="hero" id="syllabus">
 <div class="copy">

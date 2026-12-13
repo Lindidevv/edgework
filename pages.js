@@ -9,7 +9,7 @@ async function bridge(route,body){
   if(!token)throw Error('Open Start Edgework.cmd for market data and Obsidian sync.')
   const response=await fetch('http://127.0.0.1:47832/'+route,{
     method:body?'POST':'GET',headers:{'X-Edgework':token,'Content-Type':'application/json'},
-    body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(18000)
+    body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(["tutor","python"].includes(route)?155000:18000)
   }).catch(()=>{throw Error('Local connector offline. Open Start Edgework.cmd.')})
   const value=await response.json()
   if(!response.ok)throw Error(value.error||'Connector unavailable')
@@ -104,17 +104,18 @@ function progressPage(){
     goPage('progress')
   }
 }
+const studioPages=['tutor','builder','analytics','python','library']
 function goPage(id){
-  if(!['home','course','quant','films','lab','progress',...routes.map(r=>r[0])].includes(id))id='home'
+  if(!['home','course','quant','films','lab','progress',...studioPages,...routes.map(r=>r[0])].includes(id))id='home'
   if(location.hash!=='#'+id) history.pushState(null,'','#'+id)
   document.body.dataset.page=id
   for(const section of document.querySelectorAll('main>section')){
     const page=section.matches('#syllabus,.agenda')?'course':section.classList.contains('dailySteps')?'home':section.id||'home'
-    section.hidden=section.id==='tracks'?!['course','quant'].includes(id):page!==id
+    section.hidden=section.id==='research'?!studioPages.includes(id):section.id==='tracks'?!['course','quant'].includes(id):page!==id
   }
   if(id==='course'||id==='quant')localStorage.setItem('edgework.track',id)
   for(const link of document.querySelectorAll('nav a')){
-    const top=['risk','expectancy','backtest','drill','replay'].includes(id)?'lab':id==='quant'?'course':id
+    const top=studioPages.includes(id)?'tutor':['risk','expectancy','backtest','drill','replay'].includes(id)?'lab':id==='quant'?'course':id
     if(link.hash==='#'+top)link.setAttribute('aria-current','page')
     else link.removeAttribute('aria-current')
   }
