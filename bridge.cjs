@@ -124,6 +124,12 @@ const server=http.createServer(async(req,res)=>{
   if(url.pathname==='/session'&&!req.headers.origin&&!req.headers['sec-fetch-site']&&req.headers['x-local-launch']==='edgework')return send(200,{token,testing})
   if(req.headers['x-edgework']!==token)return send(403,{error:'Reopen Start Edgework.cmd'})
   try{
+    if(['/python','/tutor'].includes(url.pathname)&&req.method==='POST'){
+      let body=''
+      req.setEncoding('utf8')
+      for await(const chunk of req){body+=chunk;if(body.length>30000)throw Error('Shorten your selection.')}
+      return send(200,await require('./services.cjs').execute(url.pathname.slice(1),JSON.parse(body)))
+    }
     if(url.pathname==='/candles')return send(200,await prices(url.searchParams))
     if(url.pathname==='/ping'){
       await initializeVault()

@@ -1,8 +1,21 @@
 // Build an offline, data-only snapshot. Never load or execute upstream code.
 const fs=require('node:fs'),path=require('node:path')
-const root=process.argv[2]||path.join(process.env.CODEX_HOME||path.join(require('node:os').homedir(),'.codex'),'skills','awesome-claude-trading')
-const read=file=>fs.readFileSync(path.join(root,'course',file),'utf8').replace(/\r/g,'')
-const sha=fs.readFileSync(path.join(root,'SKILL.md'),'utf8').match(/at ([0-9a-f]{40})/)[1]
+const root=path.join(__dirname,'vendor/awesome-claude-trading')
+const read=file=>fs.readFileSync(path.join(root,file),'utf8').replace(/\r/g,'')
+const sha='4c1ddb2f9cc33f467e179cd5efd3461968863919'
+const files={}
+function collect(dir=''){
+  for(const f of fs.readdirSync(path.join(root,dir),{withFileTypes:true})){
+    const name=path.posix.join(dir,f.name)
+    if(f.name==='__pycache__'||f.name==='.git') continue
+    if(f.isDirectory())collect(name)
+    else if(/(\.md|\.txt|\.py|\.yml|LICENSE|\.gitignore|\.png)$/.test(name))files[name]=name.endsWith('.png')?null:read(name)
+  }
+}
+collect()
+fs.writeFileSync('library-data.js','// RitOnchain · see rit-license.txt\nwindow.readings='+JSON.stringify(files)+';\n')
+console.log(Object.keys(files).length,'source files')
+for(const [src,out] of [['marked/lib/marked.umd.js','marked.js'],['dompurify/dist/purify.min.js','purify.js'],['marked/LICENSE','marked.LICENSE'],['dompurify/LICENSE','dompurify.LICENSE'],['dompurify/LICENSE-MPL','MPL.txt']])fs.copyFileSync('node_modules/'+src,'vendor/'+out)
 const base='https://github.com/RitOnchain/awesome-claude-trading/blob/'+sha+'/'
 const strip=s=>s.replace(/\[!\[.*?\]\(.*?\)\]\(.*?\)/g,'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/[*\x60]/g,'').trim()
 const plan=[],glossary=[],groups=[],flow=[],checks=[]
@@ -16,7 +29,7 @@ for(const line of read('learning-map/30-day-plan.md').split('\n')){
   const links=[...source.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)].map(([,label,url])=>{
     if(!url.startsWith('https://hft.md')){
       const relative=path.posix.normalize('learning-map/'+url)
-      if(relative.startsWith('..')||!fs.existsSync(path.join(root,'course',relative.split('#')[0])))throw Error('Missing '+relative)
+      if(relative.startsWith('..')||!fs.existsSync(path.join(root,relative.split('#')[0])))throw Error('Missing '+relative)
       url=base+relative
     }
     return {label,url}
